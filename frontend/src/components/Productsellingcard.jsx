@@ -4,7 +4,7 @@ import { useRouter } from 'next/navigation';
 const ProductSellingCard = ({product}) => {
   const router = useRouter();
   const handleClick = ()=>{
-router.push("")
+router.push(`/product-detail/${product.id}`)
 
   }
   return (
@@ -76,11 +76,11 @@ router.push("")
 
       {/* Buttons */}
       <div className="w-full flex flex-col px-2 py-1 gap-y-2">
-        <button onClick={handleClick} className="text-center w-full bg-[#EB6001] text-white rounded-md py-1.5 text-base font-semibold font-['Inter']">
+        <button onClick={handleClick} className="text-center w-full bg-[#EB6001] text-white rounded-md py-1.5 text-base font-semibold font-['Inter'] hover:cursor-pointer">
           Buy Now
         </button>
 
-        <button className="text-center w-full bg-blue-600 text-white rounded-md py-1.5 text-base font-semibold font-['Inter']">
+        <button className="text-center w-full bg-blue-600 text-white rounded-md py-1.5 text-base font-semibold font-['Inter'] hover:cursor-pointer">
           Add to Cart
         </button>
       </div>

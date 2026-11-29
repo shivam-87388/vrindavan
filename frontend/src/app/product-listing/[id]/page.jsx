@@ -19,22 +19,14 @@ const page = () => {
   const handleClick = ()=>{
     setWishlist(!wishlist)
   }
-  const [products,setProducts] = useState([]);
-      useEffect(()=>{
-      const fetchProducts = async()=>{
-          try {
-              const response = await axios.get("http://localhost:5000/product/:id");
-             setProducts(response.data.data);
-            
+const newproduct = async()=>{
+try {
+ const response = await axios.get(`/product-detail/${product._id}`)
+} catch (error) {
+
   
-          } catch (error) {
-              console.log("Error fetching products:", error)
-              
-          }
-      }
-           fetchProducts();
-      },[]);
-  
+}
+}
 
   return (
     <div className="min-h-screen p-4">
@@ -113,10 +105,7 @@ const page = () => {
         <h2 className="text-black text-xl font-bold font-['Poppins']">Related product</h2>
          <div className="grid lg:grid-cols-6 grid-cols-2 justify-center items-start lg:gap-4 gap-2">
            {/* cards design*/}
-       {products.map((item)=>(
-            <ProductSellingCard key={item._id} product={item}/>
-        )
-        )}
+       
          </div>
 
       </div>
