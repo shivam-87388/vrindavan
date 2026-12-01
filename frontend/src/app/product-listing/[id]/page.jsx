@@ -3,6 +3,7 @@ import React, { useState,useEffect } from 'react'
 import { IconHeart,IconShieldCheckFilled,IconTruckDelivery,IconHeadset,IconPlus,IconMinus,IconHeartFilled} from '@tabler/icons-react';
 import ProductSellingCard from '@/components/Productsellingcard'
 import axios from 'axios';
+import { useParams } from "next/navigation"
 
 const page = () => {
   const [quantity, setQuantity] = useState(1);
@@ -19,14 +20,26 @@ const page = () => {
   const handleClick = ()=>{
     setWishlist(!wishlist)
   }
-const newproduct = async()=>{
-try {
- const response = await axios.get(`/product-detail/${product._id}`)
-} catch (error) {
+const params = useParams();
+console.log(params.id)
+const [productdetail, setProductdetail] = useState([])
+console.log(productdetail.productname)
+ useEffect(()=>{
+    const fetchproduct = async()=>{
+      try {
+        const response = await axios.get(`http://localhost:5000/product/${params.id}`)
+        setProductdetail(response.data
+          
+        )
 
-  
-}
-}
+        console.log(response.data)
+      } catch (error) {
+         console.log("product not fetch", error.message)
+      }
+    }
+   fetchproduct()
+  },[]);
+
 
   return (
     <div className="min-h-screen p-4">
@@ -40,7 +53,7 @@ try {
         <div className="w-full flex flex-col items-start justify-start px-2.5">
           <div className="flex flex-row items-center justify-between w-full">
           {/* product name */}
-            <h1 className="text-black text-2xl font-bold font-['Poppins']">cement</h1>
+            <h1 className="text-black text-2xl font-bold font-['Poppins']">{productdetail.productname}</h1>
             {/* heart icon */}
             <div onClick={handleClick} className="flex items-center justify-center p-1.5 rounded-full bg-slate-200">{wishlist?<IconHeartFilled size={28} color="#f50505"/>:<IconHeart size={28} stroke={2} color="#949494"/>}
             </div>
