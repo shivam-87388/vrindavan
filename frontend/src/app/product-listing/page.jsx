@@ -14,8 +14,7 @@ const page = () => {
           
 
         } catch (error) {
-            console.log("Error fetching products:", error)
-            
+            console.log("Error fetching products:", error)     
         }
     }
          fetchProducts();
