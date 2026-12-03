@@ -39,7 +39,7 @@ const page = () => {
   useEffect(()=>{
     const fetchproduct = async()=>{
       try {
-        const response = await axios.get(`http://localhost:5000/product/${id}`)
+        const response = await axios.get(`http://localhost:5000/product/${parms}`)
        setProductinfo(response.data)
        console.log(response.data)
       } catch (error) {
@@ -62,7 +62,7 @@ const page = () => {
         <div className="w-full flex flex-col items-start justify-start px-2.5">
           <div className="flex flex-row items-center justify-between w-full">
           {/* product name */}
-            <h1 className="text-black text-2xl font-bold font-['Poppins']">{productdetail.productname}</h1>
+            <h1 className="text-black text-2xl font-bold font-['Poppins']">{productinfo.productname}</h1>
             {/* heart icon */}
             <div onClick={handleClick} className="flex items-center justify-center p-1.5 rounded-full bg-slate-200">{wishlist?<IconHeartFilled size={28} color="#f50505"/>:<IconHeart size={28} stroke={2} color="#949494"/>}
             </div>
