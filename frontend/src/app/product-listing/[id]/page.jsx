@@ -46,7 +46,8 @@ const page = () => {
         console.log("product detail not found",error.message)
       }
     }
-  })
+    fetchproduct()
+  },[]);
 
 
   return (
