@@ -25,7 +25,7 @@ const page = () => {
     const productlist = async()=>{
       try {
         const response = await axios.get("http://localhost:5000/product/all-product")
-       setListproduct(response.data)
+       setListproduct(response.data.data)
        console.log("product fetch successfully")
       } catch (error) {
          console.log("product not fetch",error.message)
@@ -35,12 +35,13 @@ const page = () => {
   },[]);
 
   const parms = useParams()
-  const [productinfo,setProductinfo] = useState()
+  const [productinfo,setProductinfo] = useState([])
+  
   useEffect(()=>{
     const fetchproduct = async()=>{
       try {
         const response = await axios.get(`http://localhost:5000/product/${parms}`)
-       setProductinfo(response.data)
+       setProductinfo(response.data.data)
        console.log(response.data)
       } catch (error) {
         console.log("product detail not found",error.message)
@@ -127,10 +128,11 @@ const page = () => {
         <h2 className="text-black text-xl font-bold font-['Poppins']">Related product</h2>
          <div className="grid lg:grid-cols-6 grid-cols-2 justify-center items-start lg:gap-4 gap-2">
            {/* cards design*/}
-          {productlist.map((element)={
-
+          {listproduct.map((element)=>{
+            return
+          <ProductSellingCard></ProductSellingCard>
           })}
-<ProductSellingCard></ProductSellingCard>
+
        
          </div>
 
