@@ -151,7 +151,7 @@ const page = () => {
            {/* aboutsection */}
             <div className="flex flex-col items-start justify-start w-full px-1.5 py-0.5 rounded-md border-2 border-slate-200 gap-y-0.5">
               <h2 className="font-bold text-black text-xl text-start">Product details</h2>
-              <p className="text-start font-normal text-black text-base">{productinfo.productdescription}</p>
+              <p className="text-start font-normal text-black text-base whitespace-pre-line">{productinfo.productdescription}</p>
             </div>
         </div>
 

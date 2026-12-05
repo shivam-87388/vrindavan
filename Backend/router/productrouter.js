@@ -245,7 +245,7 @@ router.post(
       const productdiscount = Number(req.body.productdiscount ?? 0);
 
       const discountAmount = (productprice * productdiscount) / 100;
-      const finalPrice = productprice - discountAmount;
+      const finalPrice = Math.floor(productprice - discountAmount);
 
       const newProduct = await Product.create({
         productname: req.body.productname.trim(),
@@ -542,7 +542,7 @@ router.put(
         0;
 
       updateData.finalPrice =
-        productprice - (productprice * productdiscount) / 100;
+        Math.floor(productprice - (productprice * productdiscount) / 100);
 
       // 10. Upload new images to Cloudinary
       if (req.files?.length > 0) {
