@@ -73,7 +73,7 @@ const page = () => {
             
             {/* price tag */}
             <div className="flex flex-row w-full items-center justify-start gap-x-2 mb-2 font-['Poppins']">
-             <h2 className="font-bold text-black text-2xl text-start">{productinfo.finalPrice}</h2>
+             <h2 className="font-bold text-black text-2xl text-start">₹ {productinfo.finalPrice}</h2>
               <h3 className="line-through text-gray-700 text-lg">{productinfo.productprice}</h3>
               <h4 className="text-center bg-red-500 text-white text-md font-semibold px-2.5 py-0.5 rounded">{productinfo.productdiscount}%</h4>
             </div>
