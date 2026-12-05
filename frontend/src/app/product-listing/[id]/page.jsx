@@ -21,7 +21,7 @@ const page = () => {
     setWishlist(!wishlist)
   }
   const params = useParams()
-  const [productinfo,setProductinfo] = useState([])
+  const [productinfo,setProductinfo] = useState({})
 
   useEffect(()=>{
     const fetchproduct = async()=>{
@@ -38,11 +38,12 @@ const page = () => {
   },[]);
 
   const [productlist, setProductlist] = useState([])
+  
   useEffect(()=>{
     const getproduct = async()=>{
       try {
         const response  = await axios.get("http://localhost:5000/product/all-product");
-        setProductinfo(response.data.data)
+        setProductlist(response.data.data)
         console.log(response.data.data)
       } catch (error) {
          console.log(error.message)
@@ -56,17 +57,10 @@ const page = () => {
   return (
     <div className="min-h-screen p-4">
       <div className="flex flex-col items-start justify-start w-full gap-y-4">
-<div className="flex flex-col lg:flex-row items-start justify-between lg:gap-8 gap-4 w-full">
-  
-        {/* product image */}
-        {/* product image */}
-<div className="w-full lg:w-1/2 flex items-center justify-center">
-  <img
-    src={productinfo.images?.[0] || "/placeholder.png"}
-    alt={productinfo.productname || "Product image"}
-    className="w-full max-w-md h-80 object-contain rounded-md shadow-md"
-  />
-</div>
+      <div className="grid lg:grid-cols-2 grid-cols-1 items-start justify-center gap-4 ">
+        <div className="flex items-start justify-center">
+          <img src={productinfo.images?.[0]}  alt={productinfo.productname} className="w-full max-w-[350px] h-[450px] object-contain"/>
+        </div>
         <div className="w-full flex flex-col items-start justify-start px-2.5">
           <div className="flex flex-row items-center justify-between w-full">
           {/* product name */}
@@ -128,17 +122,17 @@ const page = () => {
               <p className="text-start font-normal text-black text-base">{productinfo.productdescription}</p>
             </div>
         </div>
-        
+
       </div>
       <div className="flex flex-col items-start justify-start w-full gap-y-0.5">
         <h2 className="text-black text-xl font-bold font-['Poppins']">Related product</h2>
          <div className="grid lg:grid-cols-6 grid-cols-2 justify-center items-start lg:gap-4 gap-2">
            {/* cards design*/}
-          {
-            productlist.map((element)=>{
-              <Productsellingcard key={element._id} />
-            })
-          }
+          {productlist.map((element)=>{
+            return(
+            <ProductSellingCard key={element._id} product={element}/>
+)
+          })}
        
          </div>
 
