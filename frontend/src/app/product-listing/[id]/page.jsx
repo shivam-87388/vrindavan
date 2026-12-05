@@ -20,29 +20,16 @@ const page = () => {
   const handleClick = ()=>{
     setWishlist(!wishlist)
   }
-  const [listproduct,setListproduct] = useState([])
- useEffect(()=>{
-    const productlist = async()=>{
-      try {
-        const response = await axios.get("http://localhost:5000/product/all-product")
-       setListproduct(response.data.data)
-       console.log("product fetch successfully")
-      } catch (error) {
-         console.log("product not fetch",error.message)
-      }
-    }
-    productlist();
-  },[]);
-
-  const parms = useParams()
+  const params = useParams()
   const [productinfo,setProductinfo] = useState([])
-  
+
   useEffect(()=>{
     const fetchproduct = async()=>{
       try {
-        const response = await axios.get(`http://localhost:5000/product/${parms}`)
+        const response = await axios.get(`http://localhost:5000/product/${params.id}`)
        setProductinfo(response.data.data)
-       console.log(response.data)
+       
+     
       } catch (error) {
         console.log("product detail not found",error.message)
       }
@@ -50,15 +37,32 @@ const page = () => {
     fetchproduct()
   },[]);
 
+  const [productlist, setProductlist] = useState([])
+  useEffect(()=>{
+    const getproduct = async()=>{
+      try {
+        const response  = await axios.get("http://localhost:5000/product/all-product");
+        setProductinfo(response.data)
+        console.log(response.data.data)
+      } catch (error) {
+         console.log(error.message)
+      }
+
+    }
+  })
+
+
 
   return (
     <div className="min-h-screen p-4">
       <div className="flex flex-col items-start justify-start w-full gap-y-4">
 <div className="flex flex-col lg:flex-row items-start justify-between lg:gap-8 gap-4 w-full">
+  
         {/* product image */}
         <img
-          src="/switch&shocket.png"
-          className="rounded-md shadow-md min-w-24 max-h-sm"
+          src={productinfo.images}
+          alt={productinfo.productcategory}
+          className="rounded-md shadow-md min-w-40 max-h-sm"
         />
         <div className="w-full flex flex-col items-start justify-start px-2.5">
           <div className="flex flex-row items-center justify-between w-full">
@@ -72,10 +76,9 @@ const page = () => {
             
             {/* price tag */}
             <div className="flex flex-row w-full items-center justify-start gap-x-2 mb-2 font-['Poppins']">
-             <h2 className="font-bold text-black text-2xl text-start">
-              ₹458</h2>
-              <h3 className="line-through text-gray-700 text-lg">₹567</h3>
-              <h4 className="text-center bg-red-500 text-white text-md font-semibold px-2.5 py-0.5 rounded">5%</h4>
+             <h2 className="font-bold text-black text-2xl text-start">{productinfo.finalPrice}</h2>
+              <h3 className="line-through text-gray-700 text-lg">{productinfo.productprice}</h3>
+              <h4 className="text-center bg-red-500 text-white text-md font-semibold px-2.5 py-0.5 rounded">{productinfo.productdiscount}%</h4>
             </div>
           </div>
           {/* cards sections */}
@@ -119,7 +122,7 @@ const page = () => {
            {/* aboutsection */}
             <div className="flex flex-col items-start justify-start w-full px-1.5 py-0.5 rounded-md border-2 border-slate-200 gap-y-0.5">
               <h2 className="font-bold text-black text-xl text-start">Product details</h2>
-              <p className="text-start font-normal text-black text-base">Elegant Design: Tailored in a modern slim fit, this blazer features a sharp notch lapel and two-button closure for a clean, sophisticated look.</p>
+              <p className="text-start font-normal text-black text-base">{productinfo.productdescription}</p>
             </div>
         </div>
         
@@ -128,10 +131,7 @@ const page = () => {
         <h2 className="text-black text-xl font-bold font-['Poppins']">Related product</h2>
          <div className="grid lg:grid-cols-6 grid-cols-2 justify-center items-start lg:gap-4 gap-2">
            {/* cards design*/}
-          {listproduct.map((element)=>{
-            return
-          <ProductSellingCard></ProductSellingCard>
-          })}
+          
 
        
          </div>
