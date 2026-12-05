@@ -21,13 +21,17 @@ const page = () => {
     setWishlist(!wishlist)
   }
   const params = useParams()
-  const [productinfo,setProductinfo] = useState({})
+  const [productinfo,setProductinfo] = useState({});
+  const [selectedImage, setSelectedImage] = useState(0);
+
 
   useEffect(()=>{
     const fetchproduct = async()=>{
       try {
         const response = await axios.get(`http://localhost:5000/product/${params.id}`)
        setProductinfo(response.data.data)
+       setSelectedImage(0);
+        console.log("product fetch sucessfully")
        
      
       } catch (error) {
@@ -35,7 +39,7 @@ const page = () => {
       }
     }
     fetchproduct()
-  },[]);
+  },[params.id]);
 
   const [productlist, setProductlist] = useState([])
   
@@ -58,9 +62,37 @@ const page = () => {
     <div className="min-h-screen p-4">
       <div className="flex flex-col items-start justify-start w-full gap-y-4">
       <div className="grid lg:grid-cols-2 grid-cols-1 items-start justify-center gap-4 ">
-        <div className="flex items-start justify-center">
-          <img src={productinfo.images?.[0]}  alt={productinfo.productname} className="w-full rounded-md object-contain"/>
-        </div>
+        <div className="w-full flex flex-col items-center justify-center gap-3">
+
+  {/* Main Image */}
+  <img
+    src={productinfo.images?.[selectedImage]}
+    alt={productinfo.productname}
+    className="w-full lg:h-[450px] h-[300px] rounded-md object-contain"
+  />
+
+  {/* Image Slider */}
+  <div className="flex items-center justify-center gap-3 flex-nowrap overflow-x-auto w-full py-1">
+
+    {productinfo.images?.map((image, index) => {
+      return (
+        <img
+          key={index}
+          src={image}
+          alt={productinfo.productname}
+          onClick={() => setSelectedImage(index)}
+          className={`w-20 h-20 object-contain rounded-md border-2 p-1 cursor-pointer ${
+            selectedImage === index
+              ? "border-orange-500"
+              : "border-slate-200"
+          }`}
+        />
+      )
+    })}
+
+  </div>
+
+</div>
         <div className="w-full flex flex-col items-start justify-start px-2.5">
           <div className="flex flex-row items-center justify-between w-full">
           {/* product name */}
