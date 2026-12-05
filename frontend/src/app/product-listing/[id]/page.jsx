@@ -59,7 +59,7 @@ const page = () => {
       <div className="flex flex-col items-start justify-start w-full gap-y-4">
       <div className="grid lg:grid-cols-2 grid-cols-1 items-start justify-center gap-4 ">
         <div className="flex items-start justify-center">
-          <img src={productinfo.images?.[0]}  alt={productinfo.productname} className="w-full max-w-[350px] h-[450px] object-contain"/>
+          <img src={productinfo.images?.[0]}  alt={productinfo.productname} className="w-full rounded-md object-contain"/>
         </div>
         <div className="w-full flex flex-col items-start justify-start px-2.5">
           <div className="flex flex-row items-center justify-between w-full">
