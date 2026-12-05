@@ -42,14 +42,14 @@ const page = () => {
     const getproduct = async()=>{
       try {
         const response  = await axios.get("http://localhost:5000/product/all-product");
-        setProductinfo(response.data)
+        setProductinfo(response.data.data)
         console.log(response.data.data)
       } catch (error) {
          console.log(error.message)
       }
-
     }
-  })
+    getproduct()
+  },[])
 
 
 
@@ -59,11 +59,14 @@ const page = () => {
 <div className="flex flex-col lg:flex-row items-start justify-between lg:gap-8 gap-4 w-full">
   
         {/* product image */}
-        <img
-          src={productinfo.images}
-          alt={productinfo.productcategory}
-          className="rounded-md shadow-md min-w-40 max-h-sm"
-        />
+        {/* product image */}
+<div className="w-full lg:w-1/2 flex items-center justify-center">
+  <img
+    src={productinfo.images?.[0] || "/placeholder.png"}
+    alt={productinfo.productname || "Product image"}
+    className="w-full max-w-md h-80 object-contain rounded-md shadow-md"
+  />
+</div>
         <div className="w-full flex flex-col items-start justify-start px-2.5">
           <div className="flex flex-row items-center justify-between w-full">
           {/* product name */}
@@ -131,8 +134,11 @@ const page = () => {
         <h2 className="text-black text-xl font-bold font-['Poppins']">Related product</h2>
          <div className="grid lg:grid-cols-6 grid-cols-2 justify-center items-start lg:gap-4 gap-2">
            {/* cards design*/}
-          
-
+          {
+            productlist.map((element)=>{
+              <Productsellingcard key={element._id} />
+            })
+          }
        
          </div>
 
