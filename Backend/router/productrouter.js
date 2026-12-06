@@ -206,9 +206,9 @@ router.get("/:id", async (req, res) => {
 router.get("/category/:category", async(req,res)=>{
 try {
   const listproduct = await Product.find({productcategory: req.params.category});
- res.status(200).json({message:"product fetched",data:listproduct});
+ return res.status(200).json({message:"product fetched",data:listproduct});
 } catch (error) {
-  res.status(500).json({message:"product not found"})
+  return res.status(500).json({message:"product not found"})
 }
 });
 
