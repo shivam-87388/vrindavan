@@ -1,10 +1,11 @@
 import React from "react";
 import { IconArrowNarrowRight } from "@tabler/icons-react";
+import Link from 'next/link';
 
 const Productcard = ({ product }) => {
   return (
-    <a
-      href="#"
+    <Link
+      href={`/category/${product.title}`}
       className="w-full h-72 flex flex-col justify-between px-1 py-4 bg-white rounded-md border border-[#E2E8F0] hover:shadow-lg"
     >
       <div className="w-full h-32 flex items-center justify-center">
@@ -28,7 +29,7 @@ const Productcard = ({ product }) => {
           <IconArrowNarrowRight color="#EB6001" />
         </div>
       </div>
-    </a>
+    </Link>
   );
 };
 
