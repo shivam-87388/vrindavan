@@ -122,6 +122,7 @@ const page = () => {
             {
               productinfo.productrating >=4?<span className="text-yellow-500 text-xl">★</span>: <span className="text-gray-300 text-xl">★</span>
             }
+            
             </div>
             <div className="flex flex-col items-center justify-start w-full">
               {/* price tag */}
