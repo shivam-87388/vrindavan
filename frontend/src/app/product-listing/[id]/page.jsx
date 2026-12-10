@@ -90,7 +90,7 @@ const page = () => {
             </div>
           </div>
           <div className="w-full flex flex-col items-start justify-start px-2.5">
-            <div className="flex flex-row items-center justify-between w-full">
+            <div className="relative w-full">
               {/* product name */}
               <h1 className="text-black text-2xl font-bold font-['Poppins']">
                 {productinfo.productname}
@@ -98,7 +98,7 @@ const page = () => {
               {/* heart icon */}
               <div
                 onClick={handleClick}
-                className="flex items-center justify-center p-1.5 rounded-full bg-slate-200"
+                className="absolute  top-0 right-0 flex items-center justify-center p-1.5 rounded-full bg-slate-200"
               >
                 {wishlist ? (
                   <IconHeartFilled size={28} color="#f50505" />
@@ -129,7 +129,7 @@ const page = () => {
             </div>
             <div className="flex flex-col items-center justify-start w-full">
               {/* price tag */}
-              <div className="flex flex-row w-full items-center justify-start gap-x-2 mb-2 font-['Poppins']">
+              <div className="flex flex-row w-full items-center justify-start gap-x-2 mb-1.5 font-['Poppins']">
                 <h2 className="font-bold text-black text-2xl text-start">
                   ₹ {productinfo.finalPrice}
                 </h2>
