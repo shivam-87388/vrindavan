@@ -19,7 +19,7 @@ const page = () => {
         
         </div>
         <div className="flex lg:flex-row flex-col items-center justify-between gap-4">
-            <div className="flex flex-col min-w-lg p-2 bg-white rounded-md">
+            <div className="flex flex-col min-w-lg px-4 py-3 bg-white rounded-md gap-2.5">
                 <div className="flex flex-row justify-between items-center">
                     <div className="flex flex-row items-center justify-start gap-x-1.5">
                         <IconCircleNumber1Filled color='#FD6608' size={28}/>
@@ -29,12 +29,14 @@ const page = () => {
                         <h2 className="text-[#FD6608] font-bold">+ Add Address</h2>
                     </div>
                 </div>
-                <div className="w-full flex flex-row items-center justify-start gap-0.5 bg-[#E9EDFA] rounded-md py-2.5 px-1.5">
+                <div className="w-full flex flex-row items-center justify-start gap-0.5 bg-[#E9EDFA] rounded-md py-2.5 px-3.5">
                    <IconMapPinFilled color='#26406F' size={30}/>
-                   <div className="flex flex-col items-center justify-start">
-                    <h2></h2>
+                   <div className="flex flex-col items-center justify-start px-2">
+                    <h2 className="w-full text-black font-semibold text-sm">Add your delivery address</h2>
+                    <p>Full name,mobile number,house/flat,street,city,state and PIN code.</p>
                     </div> 
                 </div>
+                <div className="w-full flex flex-row items-center justify-start border-2 border-[]"></div>
             
             </div>
         </div>
