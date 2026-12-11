@@ -1,7 +1,9 @@
-import React from 'react'
-import {IconShieldCheckFilled,IconCircleNumber1Filled,IconMapPinFilled,IconHomeFilled,IconChevronRight,IconCircleNumber2Filled,IconShoppingCartFilled,IconInfoCircle  } from '@tabler/icons-react';
+'use client'
+import React, { useState } from 'react'
+import {IconShieldCheckFilled,IconCircleNumber1Filled,IconMapPinFilled,IconHomeFilled,IconChevronRight,IconCircleNumber2Filled,IconShoppingCartFilled,IconInfoCircle,IconPlus,IconMinus} from '@tabler/icons-react';
 
 const page = () => {
+  const [quantity,setQuantity] = useState(0)
   return (
     <div className="min-h-screen bg-[#EAF1FD] p-4">
       <div className="flex flex-row items-start justify-between py-2.5">
@@ -83,7 +85,7 @@ const page = () => {
             </div>
         </label>
         {/* place order button */}
-        <buton type="submit" className="lg:w-3/4 w-full flex flex-row gap-x-2.5 items-center justify-center py-2.5 rounded-md bg-[#FD6716] text-white font-bold"><IconShoppingCartFilled/>Place Order</buton>
+        <buton type="submit" className="lg:w-3/4 w-full flex flex-row gap-x-2.5 items-center justify-center py-2.5 rounded-md bg-[#FD6716] text-white font-bold"><IconShoppingCartFilled size={28}/>Place Order</buton>
         <div className="w-full flex flex-row items-center justify-center gap-x-1.5">
             <IconInfoCircle/>
             <p className="text-start">Your order details will be confirmed before placing the order</p>
@@ -92,7 +94,24 @@ const page = () => {
       </form>
         </div>
 
-        <div className="w-full bg-white"><h3>Lorem ipsum dolor, sit amet consectetur adipisicing elit. Asperiores in veritatis adipisci quia nostrum molestiae autem aliquam. Suscipit earum, ut quo et cumque quis deleniti, debitis tempore, in obcaecati fugiat.</h3></div>
+        <div className="w-full flex flex-col bg-white py-2.5 px-3.5 rounded-md gap-2.5">
+            <div className="w-full flex flex-row justify-start items-center gap-1.5 border-b-2 border-[#E7EEFC] pb-1.5">
+                <IconShoppingCartFilled color="#FE6904" size={28} />
+                <h2 className="font-bold">Order Summarry</h2>
+            </div>
+            <div className="w-full flex flex-row items-start justify-center gap-2.5">
+                <img src="/switch&shocket.png" className="w-1/2 rounded-md"></img>
+                <div className="w-1/2 flex flex-col items-start justify-center px-1.5">
+                 <h2 className="w-full font-bold">table</h2>
+                 <h3 className="w-full font-bold">Quantity:{quantity}</h3>
+                 <h3 className="w-full font-bold">₹570</h3>
+                </div>
+                
+            </div>
+            <div className="w-1/2 flex flex-row-reverse items-center justify-start gap-x-2.5">
+              <h2>Quantity:</h2>
+            </div>
+        </div>
         
         
        
