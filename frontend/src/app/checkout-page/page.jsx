@@ -1,5 +1,5 @@
 import React from 'react'
-import {IconShieldCheckFilled,IconCircleNumber1Filled,IconMapPinFilled,IconHomeFilled,IconChevronRight,IconCircleNumber2Filled,IconShoppingCartFilled } from '@tabler/icons-react';
+import {IconShieldCheckFilled,IconCircleNumber1Filled,IconMapPinFilled,IconHomeFilled,IconChevronRight,IconCircleNumber2Filled,IconShoppingCartFilled,IconInfoCircle  } from '@tabler/icons-react';
 
 const page = () => {
   return (
@@ -82,7 +82,13 @@ const page = () => {
             <p className="w-full text-start">Pay secure using UPI,Debit/Credit Card.</p>
             </div>
         </label>
+        {/* place order button */}
         <buton type="submit" className="lg:w-3/4 w-full flex flex-row gap-x-2.5 items-center justify-center py-2.5 rounded-md bg-[#FD6716] text-white font-bold"><IconShoppingCartFilled/>Place Order</buton>
+        <div className="w-full flex flex-row items-center justify-center gap-x-1.5">
+            <IconInfoCircle/>
+            <p className="text-start">Your order details will be confirmed before placing the order</p>
+        </div>
+        
       </form>
         </div>
 
