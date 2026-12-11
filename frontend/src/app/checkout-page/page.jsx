@@ -23,7 +23,7 @@ const page = () => {
                 <div className="flex flex-row justify-between items-center">
                     <div className="flex flex-row items-center justify-start gap-x-1.5">
                     <p2 className="bg-orange-500 p-4 rounded-full text-white">1</p2>
-                    <h2>Delivery Address</h2>
+                    <h2 className="font-bold ">Delivery Address</h2>
                     </div>
                     <div className="items-center justify-center">
                         <h2 className="text-orange-500 font-bold">+ Add Address</h2>
