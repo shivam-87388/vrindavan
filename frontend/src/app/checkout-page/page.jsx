@@ -4,6 +4,9 @@ import {IconShieldCheckFilled,IconCircleNumber1Filled,IconMapPinFilled,IconHomeF
 
 const page = () => {
   const [quantity,setQuantity] = useState(0)
+  const handleAdd = ()=>{
+    setQuantity(quantity+1)
+  }
   return (
     <div className="min-h-screen bg-[#EAF1FD] p-4">
       <div className="flex flex-row items-start justify-between py-2.5">
@@ -101,21 +104,29 @@ const page = () => {
             </div>
             <div className="w-full flex flex-row items-start justify-center gap-2.5">
                 <img src="/switch&shocket.png" className="w-1/2 rounded-md"></img>
-                <div className="w-1/2 flex flex-col items-start justify-center px-1.5">
+                <div className="w-1/2 flex flex-col items-center justify-center px-1.5">
                  <h2 className="w-full font-bold">table</h2>
                  <h3 className="w-full font-bold">Quantity:{quantity}</h3>
                  <h3 className="w-full font-bold">₹570</h3>
-                </div>
-                
+                </div> 
             </div>
-            <div className="w-1/2 flex flex-row-reverse items-center justify-start gap-x-2.5">
-              <h2>Quantity:</h2>
+            <div className="flex flex-row items-center justify-center gap-x-2.5">
+                 <h2>Quantity:</h2>
+                 <div className="flex flex-row items-center justify-center border-2 rounded-md ">
+                  <button className="flex items-center justify-center w-8"><IconMinus/></button>
+                  <p className="w-8 text-center border-l-2 border-r-2">{quantity}</p>
+                  <button onClick={handleAdd} className=" flex items-center justify-center w-8"><IconPlus/></button>
+                 </div>
+                
+                </div>
+              
+  
             </div>
         </div>
         
         
        
-      </div>
+    
       
      
     </div>
