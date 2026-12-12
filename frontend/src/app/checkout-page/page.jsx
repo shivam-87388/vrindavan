@@ -7,6 +7,13 @@ const page = () => {
   const handleAdd = ()=>{
     setQuantity(quantity+1)
   }
+  const handleLess = ()=>{
+    if (quantity>0) {
+      setQuantity(quantity-1)
+      
+    }
+  }
+
   return (
     <div className="min-h-screen bg-[#EAF1FD] p-4">
       <div className="flex flex-row items-start justify-between py-2.5">
@@ -113,9 +120,9 @@ const page = () => {
             <div className="flex flex-row items-center justify-center gap-x-2.5">
                  <h2>Quantity:</h2>
                  <div className="flex flex-row items-center justify-center border-2 rounded-md ">
-                  <button className="flex items-center justify-center w-8"><IconMinus/></button>
+                  <button onClick={handleLess} className="flex items-center justify-center w-8 hover:cursor-pointer"><IconMinus/></button>
                   <p className="w-8 text-center border-l-2 border-r-2">{quantity}</p>
-                  <button onClick={handleAdd} className=" flex items-center justify-center w-8"><IconPlus/></button>
+                  <button onClick={handleAdd} className=" flex items-center justify-center w-8 hover:cursor-pointer"><IconPlus/></button>
                  </div>
                 
                 </div>
