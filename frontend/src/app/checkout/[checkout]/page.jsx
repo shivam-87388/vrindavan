@@ -119,13 +119,13 @@ const page = () => {
               </div>
             </label>
             {/* place order button */}
-            <buton
+            <button
               type="submit"
               className="lg:w-3/4 w-full flex flex-row gap-x-2.5 items-center justify-center py-2.5 rounded-md bg-[#FD6716] text-white font-bold"
             >
               <IconShoppingCartFilled size={28} />
               Place Order
-            </buton>
+            </button>
             <div className="w-full flex flex-row items-center justify-center gap-x-1.5">
               <IconInfoCircle />
               <p className="text-start">
