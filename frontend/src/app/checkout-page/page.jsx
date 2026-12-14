@@ -141,13 +141,16 @@ const page = () => {
             <h2 className="font-bold">Order Summarry</h2>
           </div>
           <div className="w-full flex flex-row items-start justify-center lg:gap-2.5 gap-1.5">
-            <img src="/switch&shocket.png" className="w-1/2 rounded-md"></img>
+            <div className="max-w-1/2 flex items-center justify-center ">
+             <img src="/switch&shocket.png" className="w-full object-cover rounded-md"></img>
+            </div>
+           
             <div className="w-1/2 flex flex-col items-center justify-center px-1.5">
               <h2 className="w-full font-bold">table</h2>
               <h3 className="w-full font-bold">Quantity:{quantity}</h3>
               <h3 className="w-full font-bold">₹570</h3>
-              <div className="w-full flex lg:flex-row flex-col items-center justify-start gap-x-2.5">
-            <h2 className="text-start">Quantity:</h2>
+              <div className="w-full flex lg:flex-row flex-col items-center justify-start gap-x-2.5 flex-wrap">
+            <h2 className="w-full text-start">Quantity:</h2>
             <div className="flex flex-row items-center justify-center border-2 rounded-md ">
               <button
                 onClick={handleLess}
