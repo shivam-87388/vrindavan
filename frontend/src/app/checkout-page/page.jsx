@@ -149,8 +149,8 @@ const page = () => {
               <h2 className="w-full font-bold">table</h2>
               <h3 className="w-full font-bold">Quantity:{quantity}</h3>
               <h3 className="w-full font-bold">₹570</h3>
-              <div className="w-full flex lg:flex-row flex-col items-center justify-start gap-x-2.5 flex-wrap">
-            <h2 className="w-full text-start">Quantity:</h2>
+              <div className="w-full flex flex-row items-center justify-start gap-x-2.5 flex-wrap">
+            <h2 className="w-fit text-start">Quantity:</h2>
             <div className="flex flex-row items-center justify-center border-2 rounded-md ">
               <button
                 onClick={handleLess}
