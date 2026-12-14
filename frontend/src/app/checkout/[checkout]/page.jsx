@@ -1,8 +1,11 @@
 'use client'
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import {IconShieldCheckFilled,IconCircleNumber1Filled,IconMapPinFilled,IconHomeFilled,IconChevronRight,IconCircleNumber2Filled,IconShoppingCartFilled,IconInfoCircle,IconPlus,IconMinus} from '@tabler/icons-react';
+import { useParams } from 'next/navigation';
+import axios from 'axios';
 
 const page = () => {
+  const [productinfo,setProductinfo] = useState({})
   const [quantity,setQuantity] = useState(0)
   const handleAdd = ()=>{
     setQuantity(quantity+1)
@@ -13,6 +16,20 @@ const page = () => {
       
     }
   }
+  const params = useParams();
+   useEffect(()=>{
+    const fetchdata = async()=>{
+      try {
+        const response = await axios.get(`http://localhost:5000/product/${params.checkout}`)
+        setProductinfo(response.data.data)
+        console.log(response.data.data)
+      } catch (error) {
+        console.log(error.message)
+      }
+    }
+    fetchdata()
+  },[params.checkout])
+ 
 
   return (
     <div className="min-h-screen bg-[#EAF1FD] p-4">
