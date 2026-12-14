@@ -151,6 +151,7 @@ const page = () => {
               <h3 className="w-full font-bold">₹570</h3>
               <div className="w-full flex flex-row items-center justify-start gap-x-2.5 flex-wrap">
             <h2 className="w-fit text-start">Quantity:</h2>
+            {/* quantity button */}
             <div className="flex flex-row items-center justify-center border-2 rounded-md ">
               <button
                 onClick={handleLess}
