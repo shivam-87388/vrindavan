@@ -6,12 +6,14 @@ import axios from 'axios';
 
 const page = () => {
   const [productinfo,setProductinfo] = useState({})
-  const [quantity,setQuantity] = useState(0)
+  console.log(productinfo.productname)
+  console.log(productinfo.productprice)
+  const [quantity,setQuantity] = useState(1)
   const handleAdd = ()=>{
     setQuantity(quantity+1)
   }
   const handleLess = ()=>{
-    if (quantity>0) {
+    if (quantity>1) {
       setQuantity(quantity-1)
       
     }
@@ -158,14 +160,14 @@ const page = () => {
             <h2 className="font-bold">Order Summarry</h2>
           </div>
           <div className="w-full flex flex-row items-start justify-center lg:gap-2.5 gap-1.5">
-            <div className="max-w-1/2 flex items-center justify-center ">
-             <img src="/switch&shocket.png" className="w-full object-cover rounded-md"></img>
+            <div className="w-1/2 h-28 flex items-center justify-center ">
+             <img src={productinfo.images?.[0]} alt={productinfo.productname} className="w-full h-full object-contain rounded-md"></img>
             </div>
            
             <div className="w-1/2 flex flex-col items-center justify-center px-1.5">
-              <h2 className="w-full font-bold">table</h2>
+              <h2 className="w-full font-bold">{productinfo.productname}</h2>
               <h3 className="w-full font-bold">Quantity:{quantity}</h3>
-              <h3 className="w-full font-bold">₹570</h3>
+              <h3 className="w-full font-bold">{productinfo.productprice}</h3>
               <div className="w-full flex flex-row items-center justify-start gap-x-2.5 flex-wrap">
             <h2 className="w-fit text-start">Quantity:</h2>
             {/* quantity button */}
