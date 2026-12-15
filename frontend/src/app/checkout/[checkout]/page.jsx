@@ -159,15 +159,15 @@ const page = () => {
             <IconShoppingCartFilled color="#FE6904" size={28} />
             <h2 className="font-bold">Order Summarry</h2>
           </div>
-          <div className="w-full flex flex-row items-start justify-center lg:gap-2.5 gap-1.5">
-            <div className="w-1/2 h-28 flex items-center justify-center ">
+          <div className="w-full flex flex-row items-start justify-start gap-1 border-b-2 border-[#E7EEFC] pb-1.5">
+            <div className="w-2/5 h-28 shrink-0 flex items-center justify-center">
              <img src={productinfo.images?.[0]} alt={productinfo.productname} className="w-full h-full object-contain rounded-md"></img>
             </div>
            
             <div className="w-1/2 flex flex-col items-center justify-center px-1.5">
               <h2 className="w-full font-bold">{productinfo.productname}</h2>
               <h3 className="w-full font-bold">Quantity:{quantity}</h3>
-              <h3 className="w-full font-bold">{productinfo.productprice}</h3>
+              <h3 className="w-full font-bold">₹{productinfo.productprice}</h3>
               <div className="w-full flex flex-row items-center justify-start gap-x-2.5 flex-wrap">
             <h2 className="w-fit text-start">Quantity:</h2>
             {/* quantity button */}
@@ -190,8 +190,15 @@ const page = () => {
             </div>
           </div>
             </div>
+            <div className="w-full flex flex-row items-center justify-center">
+              <div className="felx-1 flex-row flex items-start  justify-start"></div>
+              <h1>price</h1>
+              
+
+            </div>
             
           </div>
+          <div></div>
           
         </div>
       </div>
