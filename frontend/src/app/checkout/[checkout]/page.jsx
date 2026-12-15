@@ -195,8 +195,9 @@ const page = () => {
           </div>
           <div>
             <div className="w-full flex flex-row items-center justify-center">
-              <div className="w-full flex-row items-center justify-between">
-                <h3 className="font-bold ">Price</h3>
+              <div className="w-full flex-row flex items-center justify-between">
+                <h3 className="font-bold">Price</h3>
+                <h3>{productinfo.productprice}</h3>
               </div>
             </div>
           </div>
