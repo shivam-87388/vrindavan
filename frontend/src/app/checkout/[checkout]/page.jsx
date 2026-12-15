@@ -190,16 +190,17 @@ const page = () => {
             </div>
           </div>
             </div>
-            <div className="w-full flex flex-row items-center justify-center">
-              <div className="felx-1 flex-row flex items-start  justify-start"></div>
-              <h1>price</h1>
-              
-
-            </div>
+            
             
           </div>
-          <div></div>
-          
+          <div>
+            <div className="w-full flex flex-row items-center justify-center">
+              <div className="w-full flex-row items-center justify-between">
+                <h3 className="font-bold ">Price</h3>
+              </div>
+            </div>
+          </div>
+      
         </div>
       </div>
     </div>
