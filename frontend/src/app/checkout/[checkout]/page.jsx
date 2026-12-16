@@ -31,8 +31,8 @@ const page = () => {
     }
     fetchdata()
   },[params.checkout])
- 
-
+  const discountCost = (productinfo.productprice)-(productinfo.finalPrice)
+ console.log(discountCost)
   return (
     <div className="min-h-screen bg-[#EAF1FD] p-4">
       <div className="flex flex-row items-start justify-between py-2.5">
@@ -154,7 +154,7 @@ const page = () => {
           </form>
         </div>
 
-        <div className="w-full flex flex-col bg-white py-2.5 px-3.5 rounded-md gap-2.5">
+        <div className="min-w-1/3 flex flex-col bg-white py-2.5 px-3.5 rounded-md gap-2.5">
           <div className="w-full flex flex-row justify-start items-center gap-1.5 border-b-2 border-[#E7EEFC] pb-1.5">
             <IconShoppingCartFilled color="#FE6904" size={28} />
             <h2 className="font-bold">Order Summarry</h2>
@@ -194,10 +194,14 @@ const page = () => {
             
           </div>
           <div>
-            <div className="w-full flex flex-row items-center justify-center">
+            <div className="w-full flex flex-col items-center justify-center gap-0.5">
               <div className="w-full flex-row flex items-center justify-between">
                 <h3 className="font-bold">Price</h3>
-                <h3>{productinfo.productprice}</h3>
+                <h3 className="font-bold">{productinfo.productprice}</h3>
+              </div>
+               <div className="w-full flex-row flex items-center justify-between">
+                <h3 className="font-bold">Discount</h3>
+                <h3 className="font-bold">{discountCost}</h3>
               </div>
             </div>
           </div>
