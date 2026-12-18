@@ -214,93 +214,36 @@ try {
 
 
 // add product
+router.post("/add-product", upload.array('images',5), async(req,res)=>{
+  try {
+    const productimage = req.files.map(async(element,index,array)=>{
+      const imageupload = await cloudinary.uploader.upload(element)
 
-
-router.post(
-  "/add-product",
-  (req, res, next) => {
-    upload.array("images", 5)(req, res, (error) => {
-      if (error) {
-        return handleUploadError(error, res);
-      }
-
-      next();
-    });
-  },
-  async (req, res) => {
-    const uploadedImageUrls = [];
-
-    try {
-      const validationError = validateProductFields(req.body);
-
-      if (validationError) {
-        return res.status(400).json({
-          message: validationError,
-        });
-      }
-
-      if (!req.files || req.files.length === 0) {
-        return res.status(400).json({
-          message: "At least one product image is required",
-        });
-      }
-
-      // Upload images one by one
-      for (const file of req.files) {
-        const imageResult = await uploadToCloudinary(file);
-
-        uploadedImageUrls.push(imageResult.secure_url);
-      }
-
-      const productprice = Number(req.body.productprice);
-      const productdiscount = Number(req.body.productdiscount ?? 0);
-
-      const discountAmount = (productprice * productdiscount) / 100;
-      const finalPrice = Math.floor(productprice - discountAmount);
-
-      const newProduct = await Product.create({
-        productname: req.body.productname.trim(),
-        productcategory: req.body.productcategory.trim(),
-        productprice,
-        finalPrice,
-        productquantity: Number(req.body.productquantity),
-        productrating: Number(req.body.productrating ?? 0),
-        productdiscount,
-        productdescription: req.body.productdescription.trim(),
-        images: uploadedImageUrls,
-      });
-
-      return res.status(201).json({
-        message: "Product added successfully",
-        data: newProduct,
-      });
-
-    } catch (error) {
-      console.error("Add Product Error:", error);
-
-      // Delete uploaded images if an error occurs
-      try {
-        for (const imageUrl of uploadedImageUrls) {
-          await deleteCloudinaryImage(imageUrl);
-        }
-      } catch (deleteError) {
-        console.error("Cloudinary Cleanup Error:", deleteError);
-      }
-
-      if (error instanceof mongoose.Error.ValidationError) {
-        return res.status(400).json({
-          message: "Product validation failed",
-          error: error.message,
-        });
-      }
-
-      return res.status(500).json({
-        message: "Internal server error while adding product",
-        error: error.message,
-      });
-    }
+    })
+    
+    const newproduct = await Product.create({
+      productname:req.body.productname,
+      productcategory:req.body.productcategory,
+      productprice: req.body.productprice,
+      finalPrice: req.body.productprice-(req.body.productprice*req.body.productdiscount/100),
+      productquantity: req.body.productquantity,
+      productdescription: req.body.productdescription,
+      productrating: req.body.poductrating,
+      productdiscount: req.body.productdiscount,
+      images: productimage
+      
+    })
+     return res.status(201).json({message: "Product added successfully",
+        data: newProduct})
+        console.log(newproduct)
+  } catch (error) {
+    return res.status(500).json({message: "Internal server error while adding product",
+        error: error.message})
   }
-);
+
+})
+
+
 
 
 

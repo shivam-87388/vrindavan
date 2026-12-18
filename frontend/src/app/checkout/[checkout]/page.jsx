@@ -31,8 +31,6 @@ const page = () => {
     }
     fetchdata()
   },[params.checkout])
-  const discountCost = (productinfo.productprice)-(productinfo.finalPrice)
- console.log(discountCost)
   return (
     <div className="min-h-screen bg-[#EAF1FD] p-4">
       <div className="flex flex-row items-start justify-between py-2.5">
