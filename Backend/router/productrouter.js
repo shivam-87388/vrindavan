@@ -217,8 +217,8 @@ try {
 router.post("/add-product", upload.array('images',5), async(req,res)=>{
   try {
     const productimage = req.files.map(async(element,index,array)=>{
-      const imageupload = await cloudinary.uploader.upload(element)
-
+      const result = await cloudinary.uploader.upload(element.buffer)
+      return(result.secure_url,result.public_id);
     })
     
     const newproduct = await Product.create({
@@ -230,8 +230,10 @@ router.post("/add-product", upload.array('images',5), async(req,res)=>{
       productdescription: req.body.productdescription,
       productrating: req.body.poductrating,
       productdiscount: req.body.productdiscount,
-      images: productimage
-      
+      images:[{
+        url:result.secure_url,
+        public_id: result.public_id
+      }]
     })
      return res.status(201).json({message: "Product added successfully",
         data: newProduct})
