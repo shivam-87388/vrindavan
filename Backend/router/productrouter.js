@@ -219,16 +219,16 @@ try {
 // add product
 router.post("/add-product", upload.array('images',5), async(req,res)=>{
   try {
-    const productimage = req.files.map(async(element,index,array)=>{
+    const productimage = await Promise.all(req.files.map(async(element,index,array)=>{
       const imageData =  `data:${element.mimetype};base64,${element.buffer.toString("base64")}`;
       const result = await cloudinary.uploader.upload(imageData)
       return({url:result.secure_url,
         public_id:result.public_id
       })
-    })
-    console.log(productimage)
+    }))
     
-    const newproduct = await Product.create({
+   
+    const newProduct = await Product.create({
       productname:req.body.productname,
       productcategory:req.body.productcategory,
       productprice: req.body.productprice,
@@ -237,11 +237,11 @@ router.post("/add-product", upload.array('images',5), async(req,res)=>{
       productdescription: req.body.productdescription,
       productrating: req.body.poductrating,
       productdiscount: req.body.productdiscount,
+      productdiscountamount: (req.body.productprice*req.body.productdiscount)/100,
       images:productimage
     })
      return res.status(201).json({message: "Product added successfully",
         data: newProduct})
-        console.log(newproduct)
   } catch (error) {
     return res.status(500).json({message: "Internal server error while adding product",
         error: error.message})

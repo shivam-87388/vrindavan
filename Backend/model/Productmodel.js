@@ -8,7 +8,14 @@ const ProductSchema = new mongoose.Schema({
   productdescription:{type: String, required: true, trim: true},
   productrating:{type:Number, default:0, min:0, max:5},
   productdiscount:{type:Number, default:0, min:0, max:100},
-  images: {type: [String],default: []},
+  productdiscountamount: { type: Number, required: true, min: 0 },
+  images: {
+  type: [{
+    url: { type: String, required: true },
+    public_id: { type: String, required: true }
+  }],
+  default: []
+}
 },
 {
   timestamps: true,
