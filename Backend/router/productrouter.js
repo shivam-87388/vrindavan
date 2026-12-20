@@ -220,7 +220,7 @@ try {
 router.post("/add-product", upload.array('images',5), async(req,res)=>{
   try {
     const productimage = req.files.map(async(element,index,array)=>{
-      const imageData = element.buffer.toString("base64")
+      const imageData =  `data:${element.mimetype};base64,${element.buffer.toString("base64")}`;
       const result = await cloudinary.uploader.upload(imageData)
       return({url:result.secure_url,
         public_id:result.public_id
