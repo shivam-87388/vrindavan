@@ -6,27 +6,30 @@ const { Readable } = require("stream");
 const Product = require("../model/Productmodel");
 const cloudinary = require("../config/cloudinary");
 
-const storage = multer.memoryStorage();
+// const storage = multer.memoryStorage();
 
-const upload = multer({
-  storage,
-  limits: {
-  fileSize: 5 * 1024 * 1024,
-  files: 5,
-},
-  fileFilter: (req, file, cb) => {
-    const allowedTypes = ["image/jpeg", "image/png", "image/webp"];
+// const upload = multer({
+//   storage,
+//   limits: {
+//   fileSize: 5 * 1024 * 1024,
+//   files: 5,
+// },
+//   fileFilter: (req, file, cb) => {
+//     const allowedTypes = ["image/jpeg", "image/png", "image/webp"];
 
-    if (allowedTypes.includes(file.mimetype)) {
-      return cb(null, true);
-    }
+//     if (allowedTypes.includes(file.mimetype)) {
+//       return cb(null, true);
+//     }
 
-    const error = new Error("Only JPG, PNG, and WEBP images are allowed");
+//     const error = new Error("Only JPG, PNG, and WEBP images are allowed");
 
-    error.code = "INVALID_FILE_TYPE";
-    return cb(error);
-  },
-});
+//     error.code = "INVALID_FILE_TYPE";
+//     return cb(error);
+//   },
+// });
+
+const storage = multer.memoryStorage()
+const upload = multer({ storage: storage })
 
 const uploadToCloudinary = (file) => {
   return new Promise((resolve, reject) => {
@@ -217,11 +220,13 @@ try {
 router.post("/add-product", upload.array('images',5), async(req,res)=>{
   try {
     const productimage = req.files.map(async(element,index,array)=>{
-      const result = await cloudinary.uploader.upload(element.buffer)
+      const imageData = element.buffer.toString("base64")
+      const result = await cloudinary.uploader.upload(imageData)
       return({url:result.secure_url,
         public_id:result.public_id
       })
     })
+    console.log(productimage)
     
     const newproduct = await Product.create({
       productname:req.body.productname,
@@ -232,10 +237,7 @@ router.post("/add-product", upload.array('images',5), async(req,res)=>{
       productdescription: req.body.productdescription,
       productrating: req.body.poductrating,
       productdiscount: req.body.productdiscount,
-      images:[{
-        url,
-        public_id
-      }]
+      images:productimage
     })
      return res.status(201).json({message: "Product added successfully",
         data: newProduct})
