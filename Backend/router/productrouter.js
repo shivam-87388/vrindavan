@@ -235,7 +235,7 @@ router.post("/add-product", upload.array('images',5), async(req,res)=>{
       finalPrice: req.body.productprice-(req.body.productprice*req.body.productdiscount/100),
       productquantity: req.body.productquantity,
       productdescription: req.body.productdescription,
-      productrating: req.body.poductrating,
+      productrating: req.body.productrating,
       productdiscount: req.body.productdiscount,
       productdiscountamount: (req.body.productprice*req.body.productdiscount)/100,
       images:productimage

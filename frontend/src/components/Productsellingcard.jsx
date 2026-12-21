@@ -2,6 +2,7 @@ import React from 'react'
 import Link from 'next/link';
 
 const ProductSellingCard = ({product}) => {
+  console.log(product.images[0])
  
   
   return (
@@ -9,7 +10,7 @@ const ProductSellingCard = ({product}) => {
       {/* Product Image + Discount */}
       <div className="w-full relative">
         <img
-          src={product.images[0]}
+          src={product.images?.[0]?.url}
           alt={product.productname}
           className="w-full h-36 object-contain rounded-md p-0.5"
         />

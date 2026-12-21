@@ -66,7 +66,7 @@ const page = () => {
           <div className="w-full flex flex-col items-center justify-center gap-3">
             {/* Main Image */}
             <img
-              src={productinfo.images?.[selectedImage]}
+              src={productinfo.images?.[selectedImage]?.url}
               alt={productinfo.productname}
               className="w-full lg:h-[450px] h-[300px] rounded-md object-contain"
             />
@@ -77,7 +77,7 @@ const page = () => {
                 return (
                   <img
                     key={index}
-                    src={image}
+                    src={image.url}
                     alt={productinfo.productname}
                     onClick={() => setSelectedImage(index)}
                     className={`w-20 h-20 object-contain rounded-md border-2 p-1 cursor-pointer ${
