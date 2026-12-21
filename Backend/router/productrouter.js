@@ -232,12 +232,12 @@ router.post("/add-product", upload.array('images',5), async(req,res)=>{
       productname:req.body.productname,
       productcategory:req.body.productcategory,
       productprice: req.body.productprice,
-      finalPrice: req.body.productprice-(req.body.productprice*req.body.productdiscount/100),
+      finalPrice:Math.floor(req.body.productprice-(req.body.productprice*req.body.productdiscount/100)),
       productquantity: req.body.productquantity,
       productdescription: req.body.productdescription,
       productrating: req.body.productrating,
       productdiscount: req.body.productdiscount,
-      productdiscountamount: (req.body.productprice*req.body.productdiscount)/100,
+      productdiscountamount:Math.floor((req.body.productprice*req.body.productdiscount)/100),
       images:productimage
     })
      return res.status(201).json({message: "Product added successfully",
