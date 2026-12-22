@@ -254,76 +254,15 @@ router.post("/add-product", upload.array('images',5), async(req,res)=>{
 
 
 //delete
-router.delete("/delete-product/:id", async (req, res) => {
+router.delete("/delete-product/:id", async(req,res)=>{
   try {
-    // 1. Validate product ID
-    if (!isValidId(req.params.id)) {
-      return res.status(400).json({
-        message: "Invalid product ID",
-      });
-    }
-
-    // 2. Find product
-    const product = await Product.findById(req.params.id);
-
-    if (!product) {
-      return res.status(404).json({
-        message: "Product not found",
-      });
-    }
-
-    // 3. Collect all product images
-    const productImages = [
-      ...(product.images || []),
-      ...(product.image ? [product.image] : []),
-    ];
-
-    // 4. Remove duplicate image URLs
-    const uniqueImages = [...new Set(productImages)];
-
-    // 5. Delete product from MongoDB
-    await Product.findByIdAndDelete(req.params.id);
-
-    // 6. Attempt to delete every image from Cloudinary
-    const failedDeletions = [];
-
-    for (const imageUrl of uniqueImages) {
-      try {
-        await deleteCloudinaryImage(imageUrl);
-      } catch (deleteError) {
-        console.error(
-          "Cloudinary Image Delete Error:",
-          imageUrl,
-          deleteError
-        );
-
-        failedDeletions.push(imageUrl);
-      }
-    }
-
-    // 7. Send response
-    if (failedDeletions.length > 0) {
-      return res.status(200).json({
-        message:
-          "Product deleted successfully, but some images could not be deleted from Cloudinary.",
-        deletedProductId: req.params.id,
-        failedImageDeletions: failedDeletions.length,
-      });
-    }
-
-    return res.status(200).json({
-      message: "Product and all associated images deleted successfully",
-      deletedProductId: req.params.id,
-    });
-
+    const product = await Product.findById(req.params.id)
+    const   
   } catch (error) {
-    console.error("Delete Product Error:", error);
-
-    return res.status(500).json({
-      message: "Unable to delete product",
-    });
+    
   }
-});
+
+})
 
 
 //update
