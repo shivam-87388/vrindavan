@@ -257,11 +257,19 @@ router.post("/add-product", upload.array('images',5), async(req,res)=>{
 router.delete("/delete-product/:id", async(req,res)=>{
   try {
     const product = await Product.findById(req.params.id)
-    if (product = null || undefined) {
-      return res.status(400).json({meddage:"Product not found"})
+    if (product === null||undefined) {
+      return res.status(404).json({message: "Product not found"})
     } else {
-      return res.status(200).json({data:product,message:"data fetched successfully"})
-    }   
+     product.images.map((element)=>{
+      const result = cloudinary.uploader.destroy(element.public_id)
+      
+      
+     })
+     return res.status(200).json({message:result})
+     
+    }
+   
+       
   } catch (error) {
     return res.status(500).json({message: "Unable to delete product"})
   }
