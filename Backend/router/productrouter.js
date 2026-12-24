@@ -5,6 +5,7 @@ const multer = require("multer");
 const { Readable } = require("stream");
 const Product = require("../model/Productmodel");
 const cloudinary = require("../config/cloudinary");
+const { promiseHooks } = require("v8");
 
 // const storage = multer.memoryStorage();
 
@@ -259,14 +260,15 @@ router.delete("/delete-product/:id", async(req,res)=>{
     const product = await Product.findById(req.params.id)
     if (product === null||undefined) {
       return res.status(404).json({message: "Product not found"})
+
     } else {
-     product.images.map((element)=>{
-      const result = cloudinary.uploader.destroy(element.public_id)
-      
-      
-     })
-     return res.status(200).json({message:result})
-     
+      const deleteproduct = await Product.findOneAndDelete(product)
+      const imageslist = await Promise.all(product.images.map(async(element)=>{
+        const result = await cloudinary.uploader.destroy(element.public_id)
+        return result
+
+      }))
+     return res.status(200).json({data:imageslist})
     }
    
        
