@@ -62,7 +62,7 @@ const page = () => {
   return (
     <div className="min-h-screen p-4">
       <div className="flex flex-col items-start justify-start w-full gap-y-4">
-        <div className="grid lg:grid-cols-2 grid-cols-1 items-start justify-center gap-4 ">
+        <div className="grid md:grid-cols-2 grid-cols-1 items-start justify-center gap-4 ">
           <div className="w-full flex flex-col items-center justify-center gap-3">
             {/* Main Image */}
             <img
@@ -72,8 +72,8 @@ const page = () => {
             />
 
             {/* Image Slider */}
-            <div className="flex items-center justify-center gap-3 flex-nowrap overflow-x-auto w-full py-1">
-              {productinfo.images?.map((image, index) => {
+            <div className="w-full flex flex-row items-center lg:justify-center justify-start py-1 gap-3 flex-nowrap overflow-scroll">
+             {productinfo.images?.map((image, index) => {
                 return (
                   <img
                     key={index}
@@ -88,6 +88,7 @@ const page = () => {
                   />
                 );
               })}
+
             </div>
           </div>
           <div className="w-full flex flex-col items-start justify-start px-2.5">

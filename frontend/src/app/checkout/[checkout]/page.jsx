@@ -159,7 +159,7 @@ const page = () => {
           </div>
           <div className="w-full flex flex-row items-start justify-start gap-1 border-b-2 border-[#E7EEFC] pb-1.5">
             <div className="w-2/5 h-28 shrink-0 flex items-center justify-center">
-             <img src={productinfo.images?.[0]} alt={productinfo.productname} className="w-full h-full object-contain rounded-md"></img>
+             <img src={productinfo.images?.[0]?.url} alt={productinfo.productname} className="w-full h-full object-contain rounded-md"></img>
             </div>
            
             <div className="w-1/2 flex flex-col items-center justify-center px-1.5">
@@ -193,13 +193,17 @@ const page = () => {
           </div>
           <div>
             <div className="w-full flex flex-col items-center justify-center gap-0.5">
-              <div className="w-full flex-row flex items-center justify-between">
+              <div className="w-full flex-row flex items-center justify-between px-1.5">
                 <h3 className="font-bold">Price</h3>
-                <h3 className="font-bold">{productinfo.productprice}</h3>
+                <h3 className="font-bold">₹{productinfo.productprice}</h3>
               </div>
-               <div className="w-full flex-row flex items-center justify-between">
+               <div className="w-full flex-row flex items-center justify-between px-1.5">
                 <h3 className="font-bold">Discount</h3>
-                <h3 className="font-bold">{discountCost}</h3>
+                <h3 className="font-bold text-[#0E6E17]">₹{productinfo.productdiscountamount}</h3>
+              </div>
+              <div className="flex items-center justify-between w-full bg-[#FEEDDF] rounded-md lg:h-12 h-8 px-1.5">
+                <h1 className="font-bold">Total</h1>
+                <h2 className="font-bold">{productinfo.productprice}</h2>
               </div>
             </div>
           </div>
