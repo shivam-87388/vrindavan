@@ -6,7 +6,7 @@ const ProductSellingCard = ({product}) => {
  
   
   return (
-    <div className="min-w-32 flex flex-col justify-center items-start p-1.5 border-2 border-slate-200 rounded-md gap-1 hover:shadow-xl">
+    <div className="max-w-xs flex flex-col justify-center items-start p-1.5 border-2 border-slate-200 rounded-md gap-1 hover:shadow-xl">
       {/* Product Image + Discount */}
       <div className="w-full relative">
         <img

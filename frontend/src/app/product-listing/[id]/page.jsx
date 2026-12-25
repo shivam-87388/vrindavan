@@ -72,7 +72,7 @@ const page = () => {
             />
 
             {/* Image Slider */}
-            <div className="w-full flex flex-row items-center lg:justify-center justify-start py-1 gap-3 flex-nowrap overflow-scroll">
+            <div className="w-full flex flex-row items-center lg:justify-center justify-start py-3.5 gap-3 flex-nowrap overflow-x-auto overflow-y-hidden">
              {productinfo.images?.map((image, index) => {
                 return (
                   <img
