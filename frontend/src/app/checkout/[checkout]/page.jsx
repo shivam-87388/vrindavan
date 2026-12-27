@@ -203,7 +203,7 @@ const page = () => {
               </div>
               <div className="flex items-center justify-between w-full bg-[#FEEDDF] rounded-md lg:h-12 h-8 px-1.5">
                 <h1 className="font-bold">Total</h1>
-                <h2 className="font-bold">{productinfo.productprice}</h2>
+                <h2 className="font-bold">{productinfo.finalPrice}</h2>
               </div>
             </div>
           </div>

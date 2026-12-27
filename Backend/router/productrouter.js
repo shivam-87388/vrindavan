@@ -220,7 +220,7 @@ try {
 // add product
 router.post("/add-product", upload.array('images',5), async(req,res)=>{
   try {
-    const productimage = await Promise.all(req.files.map(async(element,index,array)=>{
+    const productimage = await Promise.all(req.files.map(async(element)=>{
       const imageData =  `data:${element.mimetype};base64,${element.buffer.toString("base64")}`;
       const result = await cloudinary.uploader.upload(imageData)
       return({url:result.secure_url,
@@ -233,12 +233,12 @@ router.post("/add-product", upload.array('images',5), async(req,res)=>{
       productname:req.body.productname,
       productcategory:req.body.productcategory,
       productprice: req.body.productprice,
-      finalPrice:Math.floor(req.body.productprice-(req.body.productprice*req.body.productdiscount/100)),
+      finalPrice:Math.round(req.body.productprice-(req.body.productprice*req.body.productdiscount/100)),
       productquantity: req.body.productquantity,
       productdescription: req.body.productdescription,
       productrating: req.body.productrating,
       productdiscount: req.body.productdiscount,
-      productdiscountamount:Math.floor((req.body.productprice*req.body.productdiscount)/100),
+      productdiscountamount:Math.round((req.body.productprice*req.body.productdiscount)/100),
       images:productimage
     })
      return res.status(201).json({message: "Product added successfully",
