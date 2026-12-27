@@ -50,8 +50,8 @@ const page = () => {
           </p>
         </div>
       </div>
-      <div className="flex lg:flex-row flex-col items-start justify-between gap-4">
-        <div className="w-full lg:min-w-3/5 flex flex-col">
+      <div className="flex md:flex-row flex-col items-start justify-between gap-4">
+        <div className="w-full flex flex-col">
           {/* address section */}
           <div className="flex flex-col w-full px-4 py-3 bg-white rounded-md gap-2.5">
             <div className="w-full flex flex-row justify-between items-center">
@@ -152,7 +152,7 @@ const page = () => {
           </form>
         </div>
 
-        <div className="min-w-1/3 flex flex-col bg-white py-2.5 px-3.5 rounded-md gap-2.5">
+        <div className="md:min-w-1/3 flex flex-col bg-white py-2.5 px-3.5 rounded-md gap-2.5">
           <div className="w-full flex flex-row justify-start items-center gap-1.5 border-b-2 border-[#E7EEFC] pb-1.5">
             <IconShoppingCartFilled color="#FE6904" size={28} />
             <h2 className="font-bold">Order Summarry</h2>
