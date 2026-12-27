@@ -195,15 +195,15 @@ const page = () => {
             <div className="w-full flex flex-col items-center justify-center gap-0.5">
               <div className="w-full flex-row flex items-center justify-between px-1.5">
                 <h3 className="font-bold">Price</h3>
-                <h3 className="font-bold">₹{productinfo.productprice}</h3>
+                <h3 className="font-bold">₹ {productinfo.productprice}</h3>
               </div>
                <div className="w-full flex-row flex items-center justify-between px-1.5">
                 <h3 className="font-bold">Discount</h3>
-                <h3 className="font-bold text-[#0E6E17]">₹{productinfo.productdiscountamount}</h3>
+                <h3 className="font-bold text-[#0E6E17]">₹ {productinfo.productdiscountamount}</h3>
               </div>
               <div className="flex items-center justify-between w-full bg-[#FEEDDF] rounded-md lg:h-12 h-8 px-1.5">
                 <h1 className="font-bold">Total</h1>
-                <h2 className="font-bold">{productinfo.finalPrice}</h2>
+                <h2 className="font-bold">₹ {productinfo.finalPrice}</h2>
               </div>
             </div>
           </div>

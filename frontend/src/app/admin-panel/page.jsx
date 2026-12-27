@@ -611,7 +611,7 @@ admintoken && adminuser  ?
                     {/* delete button */}
                     <button
                       onClick={() => handeldelete(item._id)}
-                      className="flex items-center justify-center bg-[#EC454A] p-0.5 rounded-md"
+                      className="flex items-center justify-center bg-[#EC454A] p-0.5 rounded-md hover:cursor-pointer"
                     >
                       <IconTrash size={28} stroke={2} color="#fcfcfc" />
                     </button>
