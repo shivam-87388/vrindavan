@@ -61,9 +61,9 @@ const page = () => {
                 <h2 className="font-bold">Delivery Address</h2>
               </div>
               <div className="items-center justify-center">
-                <h2 className="text-[#FD6608] font-bold text-center">
+                <a href="/address-form" className="text-[#FD6608] font-bold text-center">
                   + Add Address
-                </h2>
+                </a>
               </div>
             </div>
             <div className="w-full flex flex-row items-center justify-start gap-2.5 bg-[#E9EDFA] rounded-md py-2.5 px-3.5">
