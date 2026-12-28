@@ -32,7 +32,7 @@ const page = () => {
     fetchdata()
   },[params.checkout])
   return (
-    <div className="min-h-screen bg-[#EAF1FD] p-4">
+    <div className=" bg-[#EAF1FD] p-4">
       <div className="flex flex-row items-start justify-between py-2.5">
         <div className="flex flex-col items-start justify-center">
           <h1 className="font-['Poppins'] text-2xl font-bold leading-tight text-black sm:text-3xl md:text-3xl lg:text-4xl">
@@ -51,7 +51,7 @@ const page = () => {
         </div>
       </div>
       <div className="flex md:flex-row flex-col items-start justify-between gap-4">
-        <div className="w-full flex flex-col">
+        <div className="min-w-[60%] flex flex-col">
           {/* address section */}
           <div className="flex flex-col w-full px-4 py-3 bg-white rounded-md gap-2.5">
             <div className="w-full flex flex-row justify-between items-center">
@@ -152,7 +152,7 @@ const page = () => {
           </form>
         </div>
 
-        <div className="md:min-w-1/3 flex flex-col bg-white py-2.5 px-3.5 rounded-md gap-2.5">
+        <div className="w-full flex flex-col bg-white py-2.5 px-3.5 rounded-md gap-2.5">
           <div className="w-full flex flex-row justify-start items-center gap-1.5 border-b-2 border-[#E7EEFC] pb-1.5">
             <IconShoppingCartFilled color="#FE6904" size={28} />
             <h2 className="font-bold">Order Summarry</h2>
