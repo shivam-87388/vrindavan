@@ -1,26 +1,53 @@
+import axios from 'axios'
 import React from 'react'
 
 const page = () => {
+  const fetchpincode = async()=>{
+    try {
+      const response =  await axios.get(`https://api.postalpincode.in/pincode/${PINCODE}`)
+    } catch (error) {
+      
+    }
+  }
   return (
     <div className="min-h-screen p-4 bg-[#EAF1FD] flex items-center justify-center">
-      <form className="w-full max-w-sm flex flex-col items-center bg-white rounded-md p-2.5">
+      <form className="w-full max-w-md flex flex-col items-center justify-center bg-white rounded-md shadow-md p-4">
         {/* heading section + paragraph section   */}
         <div className="w-full flex flex-col items-center justify-center gap-0.5">
         <h1 className="w-full text-black text-start text-3xl font-bold font-['Poppins']">Delivery Address</h1>
         <p className="w-full text-black text-start text-base font-normal font-['Inter'] ">Enter your details to get your order delivered</p>
         </div>
-        <div className="w-full flex md:flex-row flex-col  items-center justify-center lg:gap-4 gap-2 mt-4">
+
+        <div className="flex flex-col items-center justify-center mt-4 gap-2 w-full">
+         {/* full name + mobile no field */}
+        <div className="w-full flex md:flex-row flex-col  items-center justify-center lg:gap-4 gap-2">
           {/* fullname field */}
         <div className="flex flex-col items-center justify-center gap-y-0.5 w-full">
-          <label htmlFor="fullname" className="w-full text-start text-black text-sm font-bold font-['Inter']">Fullname</label>
-          <input type="name" id='fullname' className="w-full rounded-md border-2 border-slate-200 px-2.5 py-1.5 text-black text-base font-normal font-['Inter'] focus:border-transparent focus:outline-none focus:ring-2 focus:ring-[#ED6200] h-[42px]"></input>
+          <label htmlFor="fullname" className="w-full text-start text-black text-sm font-bold font-['Inter']">Full Name</label>
+          <input type="name" id='fullname' placeholder="Enter full name" className="w-full rounded-md border-2 border-slate-200 px-2.5 py-1.5 text-black text-base font-normal font-['Inter'] focus:border-transparent focus:outline-none focus:ring-2 focus:ring-[#ED6200] h-[42px]"></input>
         </div>
         {/* mobile no field */}
         <div className="flex flex-col items-center justify-center gap-y-0.5 w-full">
-          <label htmlFor="mobilenumber" className="w-full text-start text-black text-sm font-bold font-['Inter']">Fullname</label>
-          <input type="tel" id="mobilenumber" className="w-full rounded-md border-2 border-slate-200 px-2.5 py-1.5 text-black text-base font-normal font-['Inter'] focus:border-transparent focus:outline-none focus:ring-2 focus:ring-[#ED6200] h-[42px]"></input>
+          <label htmlFor="mobilenumber" className="w-full text-start text-black text-sm font-bold font-['Inter']">Mobile Number</label>
+          <input type="tel" id="mobilenumber" placeholder="Enter full name" className="w-full rounded-md border-2 border-slate-200 px-2.5 py-1.5 text-black text-base font-normal font-['Inter'] focus:border-transparent focus:outline-none focus:ring-2 focus:ring-[#ED6200] h-[42px]"></input>
         </div>
         </div>
+        {/* pincode + city field */}
+        <div className="w-full flex md:flex-row flex-col  items-center justify-center lg:gap-4 gap-2">
+          {/* pincode field */}
+        <div className="flex flex-col items-center justify-center gap-y-0.5 w-full">
+          <label htmlFor="pincode" className="w-full text-start text-black text-sm font-bold font-['Inter']">PIN Code</label>
+          <input type="text" id="pincode" name="pincode" inputMode="numeric" pattern="[0-9]{6}" maxLength={6} autoComplete="postal-code" placeholder="e.g. 226001" className="w-full rounded-md border-2 border-slate-200 px-2.5 py-1.5 text-black text-base font-normal font-['Inter'] focus:border-transparent focus:outline-none focus:ring-2 focus:ring-[#ED6200] h-[42px]"></input>
+        </div>
+        {/* city field */}
+        <div className="flex flex-col items-center justify-center gap-y-0.5 w-full">
+          <label htmlFor="city" className="w-full text-start text-black text-sm font-bold font-['Inter']">City</label>
+          <input type="text" id="city" name="city" autoComplete="address-level2" placeholder="Enter city" className="w-full rounded-md border-2 border-slate-200 px-2.5 py-1.5 text-black text-base font-normal font-['Inter'] focus:border-transparent focus:outline-none focus:ring-2 focus:ring-[#ED6200] h-[42px]"></input>
+        </div>
+        </div>
+        
+        </div>
+        
         
         
       </form>
