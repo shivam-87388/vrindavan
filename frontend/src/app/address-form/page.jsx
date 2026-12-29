@@ -9,16 +9,17 @@ const page = () => {
         <h1 className="w-full text-black text-start text-3xl font-bold font-['Poppins']">Delivery Address</h1>
         <p className="w-full text-black text-start text-base font-normal font-['Inter'] ">Enter your details to get your order delivered</p>
         </div>
-        <div className='w-full flex flex-row items-center justify-start gap-1.5'>
-        <label htmlFor='fullname' className="flex-1 flex-col w-full text-start">full name
-          <input type="name" id='fullname' className="border-2 rounded-md px-0.5 py-1.5 h-8"></input>
-
-          <label htmlFor='fullname' className="flex-1 flex-col w-full text-start">full name
-          <input type="name" id='fullname' className="border-2 rounded-md px-0.5 py-1.5 h-8"></input>
-
-        </label>
-
-        </label>
+        <div className="w-full flex md:flex-row flex-col  items-center justify-center lg:gap-4 gap-2 mt-4">
+          {/* fullname field */}
+        <div className="flex flex-col items-center justify-center gap-y-0.5 w-full">
+          <label htmlFor="fullname" className="w-full text-start text-black text-sm font-bold font-['Inter']">Fullname</label>
+          <input type="name" id='fullname' className="w-full rounded-md border-2 border-slate-200 px-2.5 py-1.5 text-black text-base font-normal font-['Inter'] focus:border-transparent focus:outline-none focus:ring-2 focus:ring-[#ED6200] h-[42px]"></input>
+        </div>
+        {/* mobile no field */}
+        <div className="flex flex-col items-center justify-center gap-y-0.5 w-full">
+          <label htmlFor="mobilenumber" className="w-full text-start text-black text-sm font-bold font-['Inter']">Fullname</label>
+          <input type="tel" id="mobilenumber" className="w-full rounded-md border-2 border-slate-200 px-2.5 py-1.5 text-black text-base font-normal font-['Inter'] focus:border-transparent focus:outline-none focus:ring-2 focus:ring-[#ED6200] h-[42px]"></input>
+        </div>
         </div>
         
         
