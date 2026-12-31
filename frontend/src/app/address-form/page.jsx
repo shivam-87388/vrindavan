@@ -44,7 +44,7 @@ const page = () => {
           {/* pincode field */}
         <div className="flex flex-col items-center justify-center gap-y-0.5 w-full">
           <label htmlFor="postcode" className="w-full text-start text-black text-sm font-bold font-['Inter']">PIN Code</label>
-          <input onChange={handleChange} type="text" id="postcode" name="postcode" value={postcode} inputMode="numeric" pattern="[0-9]{6}" maxLength={6} autoComplete="postal-code" placeholder="e.g. 226001" className="w-full rounded-md border-2 border-slate-200 px-2.5 py-1.5 text-black text-base font-normal font-['Inter'] focus:border-transparent focus:outline-none focus:ring-2 focus:ring-[#ED6200] h-[42px]"></input>
+          <input onChange={handleChange} type="text" id="postcode" name="postcode" value={pincode} inputMode="numeric" pattern="[0-9]{6}" maxLength={6} autoComplete="postal-code" placeholder="e.g. 226001" className="w-full rounded-md border-2 border-slate-200 px-2.5 py-1.5 text-black text-base font-normal font-['Inter'] focus:border-transparent focus:outline-none focus:ring-2 focus:ring-[#ED6200] h-[42px]"></input>
         </div>
         {/* city field */}
         <div className="flex flex-col items-center justify-center gap-y-0.5 w-full">
