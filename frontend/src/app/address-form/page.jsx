@@ -1,21 +1,25 @@
 'use client'
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import axios from 'axios'
 
 const page = () => {
   const [pincode, setPincode] = useState("")
+  const [postdetail, setPostdetail] = useState()
+
   const handleChange = (e)=>{
     setPincode(e.target.value)
-
   }
-  const fetchpincode = async()=>{
+const fetchpincode = async(pincode)=>{
     try {
-      const response =  await axios.get(`https://api.postalpincode.in/pincode/${pincode}`)
-      setPincode(response.data)
+      const response = await axios.get(`https://api.postalpincode.in/pincode/${pincode}`)
+      setPostdetail(response.Name)
     } catch (error) {
-      
+      console.log(error.Message)
     }
   }
+  console.log(postdetail)
+
+
   return (
     <div className="min-h-screen p-4 bg-[#EAF1FD] flex items-center justify-center">
       <form className="w-full max-w-md flex flex-col items-center justify-center bg-white rounded-md shadow-md p-4">
