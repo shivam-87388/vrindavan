@@ -8,16 +8,25 @@ const page = () => {
 
   const handleChange = (e)=>{
     setPincode(e.target.value)
+    if (e.target.value.length===6) {
+      console.log(pincode)
+      
+    }
+  
   }
 const fetchpincode = async(pincode)=>{
+  
     try {
+      
+
       const response = await axios.get(`https://api.postalpincode.in/pincode/${pincode}`)
-      setPostdetail(response.Name)
+     
+      setPostdetail(response.data)
     } catch (error) {
       console.log(error.Message)
     }
   }
-  console.log(postdetail)
+  
 
 
   return (
