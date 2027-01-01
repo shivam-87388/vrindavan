@@ -3,31 +3,22 @@ import React, { useEffect, useState } from 'react'
 import axios from 'axios'
 
 const page = () => {
-  const [pincode, setPincode] = useState("")
-  const [postdetail, setPostdetail] = useState()
-
-  const handleChange = (e)=>{
-    setPincode(e.target.value)
-    if (e.target.value.length===6) {
-      console.log(pincode)
-      
-    }
-  
+const [pincode, setPincode] = useState("")
+const [postdetail, setPostdetail] = useState()
+const handleChange = (e)=>{
+  setPincode(e.target.value)
+  if (pincode.length===6) {  
   }
+}
 const fetchpincode = async(pincode)=>{
-  
-    try {
-      
+try {
+const response = await axios.get(`https://api.postalpincode.in/pincode/${pincode}`)
+setPostdetail(response.data)
+} catch (error) {
+console.log(error.message)
 
-      const response = await axios.get(`https://api.postalpincode.in/pincode/${pincode}`)
-     
-      setPostdetail(response.data)
-    } catch (error) {
-      console.log(error.Message)
-    }
-  }
-  
-
+}
+}
 
   return (
     <div className="min-h-screen p-4 bg-[#EAF1FD] flex items-center justify-center">
