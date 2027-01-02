@@ -79,7 +79,11 @@ console.log(error.message)
           <lable htmlFor="locality" className="w-full text-start text-black text-sm font-bold font-['Inter']">Area / Street / Locality</lable>
           <input type="text" id="locality" placeholder="Enter area, street or locality" className="w-full rounded-md border-2 border-slate-200 px-2.5 py-1.5 text-black text-base font-normal font-['Inter'] focus:border-transparent focus:outline-none focus:ring-2 focus:ring-[#ED6200] h-[42px]"></input>
         </div>
+        <div className="w-full flex md:flex-row flex-col  items-center justify-center lg:gap-4 gap-2">
+          <h2 className="w-full text-start text-black text-sm font-bold font-['Inter']">Address Type</h2>
         </div>
+        </div>
+        {/* button */}
         <button type='submit' className="w-full bg-[#FD6716] rounded-md py-2.5 text-white font-bold">Save Address & Continue</button>
         
         
