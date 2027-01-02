@@ -56,6 +56,19 @@ console.log(error.message)
           <input type="text" id="city" name="city" autoComplete="address-level2" placeholder="Enter city" className="w-full rounded-md border-2 border-slate-200 px-2.5 py-1.5 text-black text-base font-normal font-['Inter'] focus:border-transparent focus:outline-none focus:ring-2 focus:ring-[#ED6200] h-[42px]"></input>
         </div>
         </div>
+        {/* state + land mark */}
+        <div className="w-full flex md:flex-row flex-col  items-center justify-center lg:gap-4 gap-2">
+          {/* state field */}
+        <div className="flex flex-col items-center justify-center gap-y-0.5 w-full">
+          <label htmlFor="state" className="w-full text-start text-black text-sm font-bold font-['Inter']">State</label>
+          <input onChange={handleChange} type="text" id="state" name="postcode" value={pincode} inputMode="numeric" pattern="[0-9]{6}" maxLength={6} autoComplete="postal-code" placeholder="Enter state" className="w-full rounded-md border-2 border-slate-200 px-2.5 py-1.5 text-black text-base font-normal font-['Inter'] focus:border-transparent focus:outline-none focus:ring-2 focus:ring-[#ED6200] h-[42px]"></input>
+        </div>
+        {/* landmark field */}
+        <div className="flex flex-col items-center justify-center gap-y-0.5 w-full">
+          <label htmlFor="landmark" className="w-full text-start text-black text-sm font-bold font-['Inter']">Landmark (Optional)</label>
+          <input type="text" id="landmark" name="landmark" placeholder="Nearby landmark" className="w-full rounded-md border-2 border-slate-200 px-2.5 py-1.5 text-black text-base font-normal font-['Inter'] focus:border-transparent focus:outline-none focus:ring-2 focus:ring-[#ED6200] h-[42px]"></input>
+        </div>
+        </div>
         
         </div>
         
